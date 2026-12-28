@@ -56,6 +56,7 @@ enum SettingsSectionAnchor: String, CaseIterable, Hashable {
     case micMute
     case cameraPreview
     case wallpaper
+    case emberMug
     case scratchpad
     case cleaningMode
     case soundOutputSwitcher
@@ -77,7 +78,7 @@ enum SettingsSectionAnchor: String, CaseIterable, Hashable {
         case .dock, .dockClick, .spacesOrder: return .dock
         case .finderCutPaste, .finderRename, .finderNewFile: return .cutPaste
         case .clipboardHistory, .pastePlain: return .clipboard
-        case .quickLauncher, .quickToggles, .quitApps, .micMute, .cameraPreview, .wallpaper, .scratchpad,
+        case .quickLauncher, .quickToggles, .quitApps, .micMute, .cameraPreview, .wallpaper, .emberMug, .scratchpad,
              .cleaningMode:
             return .quickTools
         case .screenshot, .screenshotScrolling, .screenRecorder, .colorPicker, .screenOCR, .screenQR:
@@ -421,6 +422,8 @@ extension AppFeature {
             return FeatureSettingsDestination(.quickTools, sectionAnchor: .cameraPreview)
         case .wallpaper:
             return FeatureSettingsDestination(.quickTools, sectionAnchor: .wallpaper)
+        case .emberMug:
+            return FeatureSettingsDestination(.quickTools, sectionAnchor: .emberMug)
         case .notch: return FeatureSettingsDestination(.notch)
         case .notchCalendar: return FeatureSettingsDestination(notch: .module(.calendar))
         case .notchNotifications: return FeatureSettingsDestination(notch: .module(.notifications))
@@ -474,7 +477,7 @@ enum FeatureVisibilitySupport {
         case .shelf: return [.shelf]
         case .media: return [.mediaTools]
         case .quickTools: return [.quickLauncher, .quickToggles, .quitApps, .micMute,
-                                  .cameraPreview, .wallpaper, .scratchpad, .cleaningMode]
+                                  .cameraPreview, .wallpaper, .emberMug, .scratchpad, .cleaningMode]
         case .urlCleaner: return [.urlCleaner]
         case .cleaner: return [.cleaner]
         case .homebrew: return [.homebrew]

@@ -615,6 +615,7 @@ enum SettingsDirectory {
                                          [FeatureStrings.cameraPreview(language).pageTitle]),
                                         (.wallpaper,
                                          [FeatureStrings.wallpaper(language).pageTitle]),
+                                        (.emberMug, [FeatureStrings.emberMug(language).pageTitle]),
                                         (.scratchpad, [FeatureStrings.scratchpad(language).pageTitle]),
                                         (.cleaningMode, [s.cleaningMenuItem, s.cleaningKeepScreenVisibleToggle]),
                                        ]),

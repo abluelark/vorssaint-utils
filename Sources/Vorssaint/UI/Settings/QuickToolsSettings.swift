@@ -247,6 +247,11 @@ struct QuickToolsSettings: View {
                 .settingsFormSectionAnchor(.wallpaper)
             }
 
+            if AppFeature.emberMug.isAvailable {
+                EmberMugSettingsSection()
+                    .settingsFormSectionAnchor(.emberMug)
+            }
+
             if AppFeature.scratchpad.isAvailable {
                 Section {
                     Button {
@@ -391,6 +396,38 @@ private struct CameraPermissionRow: View {
                 Permissions.shared.openCameraSettings()
             }
             .controlSize(.small)
+        }
+    }
+}
+
+/// Its own view, so the mug service only comes to life while the feature is
+/// installed.
+private struct EmberMugSettingsSection: View {
+    @ObservedObject private var l10n = L10n.shared
+    @ObservedObject private var service = EmberMugService.shared
+
+    var body: some View {
+        let text = FeatureStrings.emberMug(l10n.language)
+        Section {
+            if service.phase == .connected {
+                Picker(text.unit, selection: Binding(get: { service.reading.usesFahrenheit },
+                                                     set: service.setFahrenheit)) {
+                    Text("°C").tag(false)
+                    Text("°F").tag(true)
+                }
+            }
+            if service.hasRememberedMug {
+                Button(text.forget, role: .destructive, action: service.forget)
+                Text(text.oneDevice)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                Text(text.hubDescription)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text(text.pageTitle)
         }
     }
 }
